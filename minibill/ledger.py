@@ -20,6 +20,7 @@ class Ledger:
     entries: list[Entry] = field(default_factory=list)
 
     def post(self, customer_id: str, amount_cents: int, memo: str) -> Entry:
+        _validate_posting(customer_id, amount_cents)
         entry = Entry(customer_id, amount_cents, memo)
         self.entries.append(entry)
         return entry

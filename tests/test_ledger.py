@@ -1,4 +1,14 @@
+import pytest
+
 from minibill.ledger import Ledger
+
+
+def test_post_rejects_invalid_postings():
+    led = Ledger()
+    with pytest.raises(ValueError):
+        led.post("", 100, "no customer")
+    with pytest.raises(ValueError):
+        led.post("c1", 0, "zero amount")
 
 
 def test_balance_sums_customer_entries():

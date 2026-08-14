@@ -8,6 +8,13 @@ class Entry:
     memo: str
 
 
+def _validate_posting(customer_id: str, amount_cents: int):
+    if not customer_id:
+        raise ValueError("customer_id is required")
+    if amount_cents == 0:
+        raise ValueError("zero-amount postings are not allowed")
+
+
 @dataclass
 class Ledger:
     entries: list[Entry] = field(default_factory=list)
